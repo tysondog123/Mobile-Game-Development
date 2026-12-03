@@ -61,34 +61,48 @@ public class GridManager : MonoBehaviour
     }
     public GameObject GetObjectAtIndex(Vector2 Index)
     {
-        if (grid[(int)Index.y][(int)Index.x] == null)
+        if (grid[(int)Index.x][(int)Index.y] == null)
         {
             return null;
         }
         else
         {
-            return grid[(int)Index.y][(int)Index.x];
+            return grid[(int)Index.x][(int)Index.y];
+        }
+    }
+    public bool OutOfBounds(Vector2 GoalIndex)
+    {
+        Debug.Log(GoalIndex);
+        if(GoalIndex.x> gridSize.x-1 || GoalIndex.x < 0 || GoalIndex.y > gridSize.y-1 || GoalIndex.y < 0)
+        {
+            return true;
+        }
+        else
+        {
+            return false;
         }
     }
     public int MoveOnGrid(Vector2 CurrentIndex,Vector2 GoalIndex)
     {
-        if(grid[(int)CurrentIndex.x][(int)CurrentIndex.y] == null)
+        if (!OutOfBounds(GoalIndex))
         {
-            return 1;
+            if (grid[(int)CurrentIndex.x][(int)CurrentIndex.y] == null)
+            {
+                return 1;
+            }
+            GameObject Move = grid[(int)CurrentIndex.x][(int)CurrentIndex.y];
+            if (grid[(int)GoalIndex.x][(int)GoalIndex.y] == null)
+            {
+                Move.transform.position = GoalIndex;
+                grid[(int)GoalIndex.x][(int)GoalIndex.y] = Move;
+                grid[(int)CurrentIndex.x][(int)CurrentIndex.y] = null;
+                return 0;
+            }
+            else
+            {
+                return 1;
+            }
         }
-        GameObject Move = grid[(int)CurrentIndex.x][(int)CurrentIndex.y];
-        Debug.Log($"{CurrentIndex} {GoalIndex}");
-        if (grid[(int)GoalIndex.x][(int)GoalIndex.y]==null)
-        {
-           Move.transform.position = GoalIndex;
-           grid[(int)GoalIndex.x][(int)GoalIndex.y] = Move;
-           grid[(int)CurrentIndex.x][(int)CurrentIndex.y] = null;
-           return 0; 
-        }
-        else
-        {
-            return 1;
-        }
-        
+        return 1;
     }
 }

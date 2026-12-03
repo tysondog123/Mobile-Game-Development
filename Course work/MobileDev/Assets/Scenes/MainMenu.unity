@@ -518,7 +518,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.3631875, y: 0.603778}
   m_AnchorMax: {x: 0.63337487, y: 0.7684443}
-  m_AnchoredPosition: {x: -543.2499, y: -541.5499}
+  m_AnchoredPosition: {x: -543.2499, y: -526}
   m_SizeDelta: {x: 311.49973, y: 235.50003}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &326200159
@@ -2124,7 +2124,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.3631875, y: 0.425}
   m_AnchorMax: {x: 0.63337487, y: 0.57870376}
-  m_AnchoredPosition: {x: 642.64996, y: 266.69992}
+  m_AnchoredPosition: {x: 624, y: 253}
   m_SizeDelta: {x: 146.09998, y: 390.59985}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1817931182
@@ -2402,6 +2402,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a26352d8e25fbbc4d9b566bc02c986ce, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InputController
+  minigame: 3
   manager1: {fileID: 0}
   manager2: {fileID: 0}
   manager3: {fileID: 0}

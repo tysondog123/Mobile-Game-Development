@@ -26,6 +26,7 @@ public class productionManger : MonoBehaviour
     IEnumerator Productuion()
     {
         Components[current].GetComponent<Component>().Activate();
+        StartCoroutine(Components[current].GetComponent<Component>().Flash());
         yield return new WaitForSeconds(.5f);
         current++;
         if (current+1 > Components.Count)

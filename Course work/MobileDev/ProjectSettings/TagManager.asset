@@ -5,6 +5,7 @@ TagManager:
   serializedVersion: 3
   tags:
   - Resource
+  - Debri
   layers:
   - Default
   - TransparentFX

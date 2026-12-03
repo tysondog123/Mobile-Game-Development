@@ -5,21 +5,27 @@ class Mover : Component
 {
     [SerializeField]
     Vector3 direction;
+    float Magnitude =1;
+    private void Awake()
+    {
+    }
     public override int Activate()
     {
-        if ((transform.position + direction).x > gridManager.GetGridSize().x-1 || (transform.position + direction).x <0)
+        SetDirection();
+        gridManager.MoveOnGrid(transform.position + (Vector3)handDirection, (transform.position + (Vector3)handDirection) + direction);
+        if (gridManager.MoveOnGrid(transform.position, transform.position + direction) == 1)
         {
-            direction = -direction;
-        }
-        if(gridManager.MoveOnGrid(transform.position,transform.position + direction) == 1)
-        {
-            direction = -direction;
+            Magnitude = -Magnitude;
+            SetDirection();
             if (gridManager.MoveOnGrid(transform.position, transform.position + direction) == 1)
             {
                 Destroy(gameObject);
             }
         }
-        gridManager.MoveOnGrid(transform.position + (Vector3)handDirection, (transform.position + (Vector3)handDirection) + direction);
         return 0;
+    }
+    void SetDirection()
+    {
+        direction = new Vector2(handDirection.y * Magnitude, handDirection.x * Magnitude);
     }
 }

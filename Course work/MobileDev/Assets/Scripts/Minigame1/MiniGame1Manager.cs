@@ -14,6 +14,8 @@ public class MiniGame1Manager : MonoBehaviour
     bool CorrectOrientation = false;
     [SerializeField]
     GameObject[] UIElements;
+    [SerializeField]
+    GameObject[] hearts;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -52,6 +54,7 @@ public class MiniGame1Manager : MonoBehaviour
     public void MissedAction()
     {
         MissedActions--;
+        hearts[MissedActions].SetActive(false);
         if (MissedActions <= 0)
         {
             Lose();

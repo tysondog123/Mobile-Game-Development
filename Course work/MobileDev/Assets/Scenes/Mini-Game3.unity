@@ -1307,7 +1307,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a87654f8d91c14b8d9989ddf3c52a3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ComponentButton
-  componentPrefab: {fileID: 9130524979300837679, guid: e9b4fe55e694ba641b67f87c9cc4f044, type: 3}
+  componentPrefab: {fileID: 3693029298836827454, guid: 6fdd3998a853be74397cf203a325939d, type: 3}
 --- !u!114 &1093015868
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1359,7 +1359,7 @@ MonoBehaviour:
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 1
+          m_IntArgument: 4
           m_FloatArgument: 0
           m_StringArgument: 
           m_BoolArgument: 0
@@ -1597,6 +1597,8 @@ MonoBehaviour:
   - {fileID: 5732807443249682773, guid: b3bbed579e18fac499158bf423413f9d, type: 3}
   - {fileID: 9130524979300837679, guid: e9b4fe55e694ba641b67f87c9cc4f044, type: 3}
   - {fileID: 9130524979300837679, guid: 98d4bb7b7b336444d86408356932d2cd, type: 3}
+  - {fileID: 4701462192241304768, guid: c7fcae7e6f1ae074dbdcaec027b1ee09, type: 3}
+  - {fileID: 3693029298836827454, guid: 6fdd3998a853be74397cf203a325939d, type: 3}
 --- !u!1 &1234736669
 GameObject:
   m_ObjectHideFlags: 0
@@ -2112,7 +2114,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a87654f8d91c14b8d9989ddf3c52a3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ComponentButton
-  componentPrefab: {fileID: 5732807443249682773, guid: b3bbed579e18fac499158bf423413f9d, type: 3}
+  componentPrefab: {fileID: 4701462192241304768, guid: c7fcae7e6f1ae074dbdcaec027b1ee09, type: 3}
 --- !u!114 &1354582668
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2164,7 +2166,7 @@ MonoBehaviour:
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
+          m_IntArgument: 3
           m_FloatArgument: 0
           m_StringArgument: 
           m_BoolArgument: 0
@@ -2564,6 +2566,18 @@ MonoBehaviour:
         m_TargetAssemblyTypeName: productionManger, Assembly-CSharp
         m_MethodName: startProduction
         m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 1560812977}
+        m_TargetAssemblyTypeName: UnityEngine.UI.Button, UnityEngine.UI
+        m_MethodName: set_enabled
+        m_Mode: 6
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
