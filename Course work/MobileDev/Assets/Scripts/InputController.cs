@@ -42,6 +42,7 @@ public class InputController : MonoBehaviour
         if (minigame == Currentminigame.minigame1 && manager1!=null)
         {
             Debug.Log(Touch.activeTouches.Count);
+<<<<<<< HEAD
             foreach (var touch in Touch.activeTouches)
             {
                 
@@ -60,6 +61,32 @@ public class InputController : MonoBehaviour
                 {
                     //tap
                     manager1.actionController.Input(0);
+=======
+            if (Touch.activeTouches.Count > 1)
+            {
+
+            }
+            else
+            {
+                foreach (var touch in Touch.activeTouches)
+                {
+                    if (touch.ended && touch.time - touch.startTime > holdTime)
+                    {
+                        //is a hold
+                        manager1.actionController.Input(1);
+                    }
+                    else if (touch.ended && (touch.screenPosition - touch.startScreenPosition).magnitude > SwipeLength)
+                    {
+                        // drag
+                        manager1.actionController.Input(2);
+
+                    }
+                    else if (touch.ended && touch.time - touch.startTime < holdTime)
+                    {
+                        //tap
+                        manager1.actionController.Input(0);
+                    }
+>>>>>>> MG3/CourseWork
                 }
             }
         }
