@@ -2,13 +2,17 @@ using UnityEngine;
 using UnityEngine.InputSystem.EnhancedTouch;
 using TouchPhase = UnityEngine.InputSystem.TouchPhase;
 using Touch = UnityEngine.InputSystem.EnhancedTouch.Touch;
-using Unity.VisualScripting;
 
 public class MiniGame3Manager : MonoBehaviour
 {
     public GridManager gridManager;
     public ComponentInventory ComponentInventory;
     public productionManger productionManger;
+    public bool Remove;
+    int Score;
+    [SerializeField]
+    int GoalScore;
+    public MG3Level[] SelectedLevel;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -16,6 +20,8 @@ public class MiniGame3Manager : MonoBehaviour
         InputController inputController = FindFirstObjectByType<InputController>();
         inputController.manager3 = this;
         inputController.SetMiniGameState(3);
+        ComponentInventory.numberInInventory = SelectedLevel[0].amountOfComponentsAvalible;
+        ComponentInventory.setup();
     }
 
     // Update is called once per frame
@@ -32,8 +38,20 @@ public class MiniGame3Manager : MonoBehaviour
             if (touch.phase == TouchPhase.Began && pos.x <= gridManager.GetGridSize().x - 1 && pos.x >= 0 && pos.y <= gridManager.GetGridSize().y - 1 && pos.y >= 0)
             {
                 Debug.Log("Tap");
-                gridManager.AddItem(pos);
+                gridManager.PressGridSlot(pos);
             }
         }
+    }
+    public void GainScore()
+    {
+        Score++;
+        if (Score >= GoalScore)
+        {
+            Debug.Log("win");
+        }
+    }
+    public void SetRemove(bool state)
+    {
+        Remove = state;
     }
 }

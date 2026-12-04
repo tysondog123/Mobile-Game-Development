@@ -6,6 +6,7 @@ TagManager:
   tags:
   - Resource
   - Debri
+  - ResourceGoal
   layers:
   - Default
   - TransparentFX

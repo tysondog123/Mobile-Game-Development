@@ -1,7 +1,8 @@
 using System.Collections;
-using UnityEngine;
 using System.Collections.Generic;
 using System.Threading;
+using UnityEditor.VersionControl;
+using UnityEngine;
 
 public class productionManger : MonoBehaviour
 {
@@ -25,12 +26,24 @@ public class productionManger : MonoBehaviour
     }
     IEnumerator Productuion()
     {
-        Components[current].GetComponent<Component>().Activate();
-        StartCoroutine(Components[current].GetComponent<Component>().Flash());
-        yield return new WaitForSeconds(.5f);
-        current++;
-        if (current+1 > Components.Count)
+        Component currentCom;
+        if (Components[current].GetComponent<Component>() != null)
         {
+            currentCom = Components[current].GetComponent<Component>();
+            if (currentCom.canBeMoved)
+            {
+                StartCoroutine(currentCom.Flash());
+                yield return new WaitForSeconds(.5f);
+            }
+            else
+            {
+                currentCom.Activate();
+            }
+        }
+        current++;
+        if (current + 1 > Components.Count)
+        {
+            yield return new WaitForSeconds(.5f);
             current = 0;
         }
 

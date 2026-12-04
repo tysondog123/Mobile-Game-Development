@@ -5,24 +5,24 @@ using UnityEngine;
 
 abstract class Component : MonoBehaviour
 {
-    protected GridManager gridManager;
+    public GridManager gridManager;
     [SerializeField]
     string ComponentName;
     [SerializeField]
     protected Sprite sprite;
+    protected SpriteRenderer renderer;
     [SerializeField]
     int UID;
     protected Vector2 handDirection = new Vector2(0f, 1f);
     int currentDir;
     protected Vector2[] handAngles = { new Vector2(0f, 1f), new Vector2(1f, 0f), new Vector2(0f, -1f), new Vector2(-1f, 0f) };
-    GameObject Resource;
+    public bool canBeMoved;
     int priorityOrder =0;
 
     private void Start()
     {
-        gridManager  = FindFirstObjectByType<GridManager>();
-        GetComponent<SpriteRenderer>().sprite = sprite;
-        
+        renderer = GetComponent<SpriteRenderer>();
+        renderer.sprite = sprite;
     }
     public Sprite GetSprite()
     {
@@ -62,18 +62,15 @@ abstract class Component : MonoBehaviour
     public IEnumerator Flash()
     {
         yield return new WaitForSeconds(0.2f);
-        SpriteRenderer spriteRenderer = GetComponent<SpriteRenderer>();
-        if(spriteRenderer != null)
+        if (gameObject.transform.localScale == new Vector3(1, 1, 1))
         {
-            if(spriteRenderer.color == Color.white)
-            {
-                spriteRenderer.color = Color.blue;
-                StartCoroutine(Flash());
-            }
-            else
-            {
-                spriteRenderer.color = Color.white;
-            }
+            gameObject.transform.localScale = new Vector3(0.5f, 0.5f, 0.5f);
+            Activate();
+            StartCoroutine(Flash());
+        }
+        else
+        {
+            gameObject.transform.localScale = new Vector3(1, 1, 1);
         }
     }
 }
