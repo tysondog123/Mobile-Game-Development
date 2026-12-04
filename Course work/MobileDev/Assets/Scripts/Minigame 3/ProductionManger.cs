@@ -19,11 +19,29 @@ public class productionManger : MonoBehaviour
     }
     IEnumerator Productuion()
     {
+<<<<<<< Updated upstream
         Components[current].GetComponent<Component>().Activate();
         yield return new WaitForSeconds(.5f);
+=======
+        Component currentCom;
+        if (Components[current].GetComponent<Component>()!= null)
+        {
+            currentCom = Components[current].GetComponent<Component>();
+            if (currentCom.canBeMoved)
+            {
+                StartCoroutine(currentCom.Flash());
+                yield return new WaitForSeconds(.5f);
+            }
+            else
+            {
+                currentCom.Activate();
+            }
+        }
+>>>>>>> Stashed changes
         current++;
         if (current+1 > Components.Count)
         {
+            yield return new WaitForSeconds(.5f);
             current = 0;
         }
 

@@ -5,6 +5,11 @@ TagManager:
   serializedVersion: 3
   tags:
   - Resource
+<<<<<<< Updated upstream
+=======
+  - Debri
+  - ResourceGoal
+>>>>>>> Stashed changes
   layers:
   - Default
   - TransparentFX
