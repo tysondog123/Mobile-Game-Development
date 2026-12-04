@@ -5,15 +5,7 @@ TagManager:
   serializedVersion: 3
   tags:
   - Resource
-<<<<<<< HEAD
   - Debri
-=======
-<<<<<<< Updated upstream
-=======
-  - Debri
-  - ResourceGoal
->>>>>>> Stashed changes
->>>>>>> MG3/CourseWork
   layers:
   - Default
   - TransparentFX

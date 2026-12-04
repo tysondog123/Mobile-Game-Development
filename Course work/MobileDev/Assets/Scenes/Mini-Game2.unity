@@ -324,21 +324,12 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-<<<<<<< HEAD
   m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
   m_Size: {x: 1, y: 1}
-=======
-  m_Sprite: {fileID: -4976933874930398042, guid: 245c8840a885aaa43bb3c3c320b4f6c7, type: 3}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_FlipX: 0
-  m_FlipY: 0
-  m_DrawMode: 2
-  m_Size: {x: 10.65, y: 0.73}
->>>>>>> MG3/CourseWork
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -353,11 +344,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: -3.29, z: 0}
-<<<<<<< HEAD
   m_LocalScale: {x: 13.425, y: 0.5125, z: 1}
-=======
-  m_LocalScale: {x: 1.3333334, y: 0.6666667, z: 1}
->>>>>>> MG3/CourseWork
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -413,7 +400,6 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-<<<<<<< HEAD
     oldSize: {x: 1, y: 1}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
@@ -421,15 +407,6 @@ BoxCollider2D:
     adaptiveTiling: 0
   m_AutoTiling: 0
   m_Size: {x: 1, y: 1}
-=======
-    oldSize: {x: 1.3333334, y: 0.6666667}
-    newSize: {x: 10.65, y: 0.73}
-    adaptiveTilingThreshold: 0.5
-    drawMode: 2
-    adaptiveTiling: 0
-  m_AutoTiling: 0
-  m_Size: {x: 10.652, y: 1}
->>>>>>> MG3/CourseWork
   m_EdgeRadius: 0
 --- !u!1 &1654136963
 GameObject:
@@ -591,11 +568,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-<<<<<<< HEAD
   m_Sprite: {fileID: -9095717837082945937, guid: 207ee8102dd4143d288186ef0be518ee, type: 3}
-=======
-  m_Sprite: {fileID: 6091706668691328248, guid: 880810e67bd19c64eae8d907dbfe454f, type: 3}
->>>>>>> MG3/CourseWork
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -615,11 +588,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0.01, y: -2.38, z: 0}
-<<<<<<< HEAD
   m_LocalScale: {x: 0.49619, y: 0.49619, z: 0.49619}
-=======
-  m_LocalScale: {x: 6, y: 6, z: 6}
->>>>>>> MG3/CourseWork
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -686,11 +655,7 @@ CircleCollider2D:
   m_CompositeOperation: 0
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
-<<<<<<< HEAD
   m_Radius: 1
-=======
-  m_Radius: 0.09
->>>>>>> MG3/CourseWork
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
