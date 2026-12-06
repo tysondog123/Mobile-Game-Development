@@ -177,7 +177,7 @@ SpriteRenderer:
   m_Sprite: {fileID: -2709273949953281699, guid: d0ef34a70152ccb4e8172613b7774f0d, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
-  m_FlipY: 0
+  m_FlipY: 1
   m_DrawMode: 0
   m_Size: {x: 1, y: 1}
   m_AdaptiveModeThreshold: 0.5
@@ -200,4 +200,6 @@ MonoBehaviour:
   ComponentName: Puller
   sprite: {fileID: -2709273949953281699, guid: d0ef34a70152ccb4e8172613b7774f0d, type: 3}
   UID: 2
+  handDirection: {x: 0, y: 1}
   canBeMoved: 1
+  priorityOrder: 0

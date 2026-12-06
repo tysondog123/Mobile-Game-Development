@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 118957150079882408}
   - component: {fileID: 2579843647252950025}
+  - component: {fileID: 4467970048558208442}
   m_Layer: 0
   m_Name: Barrier
   m_TagString: Untagged
@@ -91,3 +92,21 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!114 &4467970048558208442
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6770468287731042641}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ee1f65eefeaf8c24ea469c827c4cb02d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ResourceGoal
+  gridManager: {fileID: 0}
+  ComponentName: 
+  sprite: {fileID: -3538523377408153532, guid: 534a85210ec9e044eb6643a425199c39, type: 3}
+  UID: 0
+  handDirection: {x: 0, y: 1}
+  canBeMoved: 0

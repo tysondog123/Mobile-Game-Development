@@ -5,17 +5,22 @@ class ResourceSpawner : Component
     [SerializeField]
     GameObject Resource;
     GameObject SpawnedResource;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-       
-    }
-
+    public int spawnDelay;
+    int Timer =-1;
     public override int Activate()
     {
-        if (SpawnedResource==null)
+        if(Timer < 0)
         {
-            SpawnedResource = gridManager.addItemToGrid(transform.position + new Vector3(0,-1,0), Resource);
+            Timer = spawnDelay;
+        }
+        if (Timer>=spawnDelay)
+        {
+            SpawnedResource = gridManager.addItemToGrid(transform.position + (Vector3) handDirection, Resource);
+            Timer =0;
+        }
+        else
+        {
+            Timer++;
         }
         return 0;
     }

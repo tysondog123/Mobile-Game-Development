@@ -22,7 +22,7 @@ class Mover : Component
         }
         gridManager.MoveOnGrid(above, above + (Vector2)direction);
         bool Reverse = handDirection.y + handDirection.x == -1 ? true : false;
-        if (direction.x > 0 || direction.y > 0)
+        if (direction.x > 0 || direction.y < 0)
         {
             renderer.flipX = Reverse;
         }

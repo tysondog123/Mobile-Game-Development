@@ -1,12 +1,22 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Runtime.InteropServices.WindowsRuntime;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UIElements;
 using static UnityEditor.PlayerSettings;
 
 public class GridManager : MonoBehaviour
 {
+    enum PressState 
+    {
+        Remove =0,
+        Rotate = 1,
+        Add = 2,
+        select= 3
+    }
+    PressState currentPressState = PressState.select;
+
     MiniGame3Manager manager;
     GameObject[][] grid;
     GameObject[] obsticals;
@@ -17,7 +27,9 @@ public class GridManager : MonoBehaviour
     [SerializeField]
     GameObject temp;
     public MG3Level level;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    GameObject selected;
+    [SerializeField]
+    TextMeshProUGUI PriorityText;
     public List<GameObject> GetList()
     {
         return components;
@@ -25,15 +37,34 @@ public class GridManager : MonoBehaviour
     void Start()
     {
         manager = FindFirstObjectByType<MiniGame3Manager>();
-        level = manager.SelectedLevel[0];
         setup();
     }
     public Vector2 GetGridSize()
     {
         return gridSize;
     }
+    public void UpdatePressState(int state)
+    {
+        switch(state)
+        {
+            default:
+                currentPressState = PressState.select;
+                break;
+            case 0:
+                currentPressState = PressState.Add;
+                break;
+            case 1:
+                currentPressState = PressState.Rotate;
+                break;
+            case 2:
+                currentPressState = PressState.Remove;
+                break;
+            case 3:
+                currentPressState = PressState.select;
+                break;
+        }
 
-    // Update is called once per frame
+    }
     void Update()
     {
         
@@ -53,7 +84,9 @@ public class GridManager : MonoBehaviour
                 Instantiate(temp, new Vector2(i, j), Quaternion.identity, gameObject.transform);
             }
         }
-        addItemToGrid(level.startPos, level.Start);
+        ResourceSpawner spawner = addItemToGrid(level.startPos, level.Start).GetComponent<ResourceSpawner>();
+        spawner.setHandDirection(level.startDirection);
+        spawner.spawnDelay = level.ResourceDelay;
         addItemToGrid(level.endPos, level.end);
         for (int i = 0; i < level.barrierPositions.Length; i++)
         {
@@ -63,7 +96,7 @@ public class GridManager : MonoBehaviour
     }
     public GameObject addItemToGrid(Vector2 pos, GameObject toSpawn)
     {
-        if (grid[(int)pos.x][(int)pos.y] == null)
+        if (grid[(int)pos.x][(int)pos.y] == null && toSpawn!=null)
         {
             GameObject spawned = Instantiate(toSpawn, pos, Quaternion.identity);
             grid[(int)pos.x][(int)pos.y] = spawned;
@@ -77,6 +110,10 @@ public class GridManager : MonoBehaviour
                 }
             }
             return spawned;
+        }
+        else if(grid[(int)pos.x][(int)pos.y].CompareTag("Resource"))
+        {
+            manager.FinishLevel(false);
         }
         return null;
     }
@@ -98,6 +135,7 @@ public class GridManager : MonoBehaviour
     }
     public GameObject GetObjectAtIndex(Vector2 Index)
     {
+        Debug.Log(Index);
         if (grid[(int)Index.x][(int)Index.y] == null)
         {
             return null;
@@ -143,7 +181,7 @@ public class GridManager : MonoBehaviour
                 && grid[(int)CurrentIndex.x][(int)CurrentIndex.y].CompareTag("Resource"))
             {
                 RemoveItemFromGrid(CurrentIndex);
-                manager.GainScore();
+                manager.productionManger.continueProduction =!(manager.GainScore());
             }
         }
         return 1;
@@ -153,23 +191,55 @@ public class GridManager : MonoBehaviour
         if (!manager.productionManger.productionActive)
         {
             Vector2 pos = new Vector2((int)Position.x, (int)Position.y);
-            if (manager.ComponentInventory.GetSelected() == null)
+            switch (currentPressState)
             {
-                if (manager.Remove && grid[(int)pos.x][(int)pos.y] != null)
-                {
-                    RemoveItemFromGrid(pos);
-                    manager.SetRemove(false);
-                }
-            }
-            else
-            {
-                if (addItemToGrid(pos, manager.ComponentInventory.GetSelected()) != null)
-                {
-                    manager.ComponentInventory.clearSelected();
-                    manager.SetRemove(false);
-                }
+                case PressState.Add:
+                    if (addItemToGrid(pos, manager.ComponentInventory.GetSelected()) != null && !(manager.ComponentInventory.CheckAmountOfCurrent()))
+                    {
+                        Debug.Log("de-Select");
+                        UpdatePressState(3);
+                        manager.ComponentInventory.clearSelected();
+                    }
+                    break;
+                case PressState.Rotate:
+                    if (grid[(int)pos.x][(int)pos.y] != null)
+                    {
+                        if (grid[(int)pos.x][(int)pos.y].GetComponent<Component>().canBeMoved)
+                        {
+                            grid[(int)pos.x][(int)pos.y].GetComponent<Component>().RoateHand(true);
+                        }
+                    }
+                    break;
+                case PressState.Remove:
+                    if (grid[(int)pos.x][(int)pos.y] != null)
+                    {
+                        RemoveItemFromGrid(pos);
+                    }
+                    break;
+                case PressState.select:
+                    if (grid[(int)pos.x][(int)pos.y].GetComponent<Component>())
+                    {
+                        if (grid[(int)pos.x][(int)pos.y].GetComponent<Component>().canBeMoved)
+                        {
+                            selected = grid[(int)pos.x][(int)pos.y];
+                            PriorityText.text = $"{selected.GetComponent<Component>().priorityOrder}";
+                            Debug.Log(grid[(int)pos.x][(int)pos.y]);
+                        }
+                    }
+                    break;
+
             }
         }
+
         return 0;
+    }
+    public void ChangePriority(int change)
+    {
+        if (currentPressState == PressState.select && selected != null && !manager.productionManger.productionActive)
+        {
+            Component selectedComponent = selected.GetComponent<Component>();
+            selectedComponent.priorityOrder = selectedComponent.priorityOrder + change >-1 && selectedComponent.priorityOrder + change < 21 ? selected.GetComponent<Component>().priorityOrder +=change: selected.GetComponent<Component>().priorityOrder;
+            PriorityText.text =$"{selected.GetComponent<Component>().priorityOrder}";
+        }
     }
 }

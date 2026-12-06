@@ -47,6 +47,10 @@ public class ComponentInventory : MonoBehaviour
     {
         currentlySelected = null;
     }
+    public bool CheckAmountOfCurrent()
+    {
+        return (numberInInventory[currentlySelected.GetComponent<Component>().GetUID() -1] >0);
+    }
     public void RemoveFromInventory(int index)
     {
         numberInInventory[index - 1]--;
@@ -58,8 +62,8 @@ public class ComponentInventory : MonoBehaviour
     }
     public void AddToInventory(int index)
     {
-        numberInInventory[index]++;
-        if (numberInInventory[index] > 0)
+        numberInInventory[index-1]++;
+        if (numberInInventory[index-1] > 0)
         {
             Option[index - 1].GetComponent<Button>().interactable = true;
             Option[index - 1].GetComponent<Image>().color = Color.white;

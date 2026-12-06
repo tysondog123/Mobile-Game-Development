@@ -9,7 +9,7 @@ class Rotater : Component
         GameObject atHand = gridManager.GetObjectAtIndex(transform.position+(Vector3)handDirection);
         if (atHand != null)
         {
-            atHand.GetComponent<Component>().RoateHand(Left);
+            atHand.GetComponent<Component>().RoateHand(!Left);
         }
         return 0;
     }

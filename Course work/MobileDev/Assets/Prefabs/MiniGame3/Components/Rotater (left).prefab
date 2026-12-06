@@ -200,5 +200,7 @@ MonoBehaviour:
   ComponentName: Rotater (left)
   sprite: {fileID: 911841031958816375, guid: f1e7a9676cef7f949a998180014608d9, type: 3}
   UID: 4
+  handDirection: {x: 0, y: 1}
   canBeMoved: 1
-  Left: 0
+  priorityOrder: 0
+  Left: 1

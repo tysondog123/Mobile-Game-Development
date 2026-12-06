@@ -5,7 +5,7 @@ using UnityEngine.InputSystem.XInput;
 using UnityEngine.SceneManagement;
 using Touch = UnityEngine.InputSystem.EnhancedTouch.Touch;
 
-public class MiniGame1Manager : MonoBehaviour
+public class MiniGame1Manager : MiniGameManager
 {
     public MG1UI UIController;
     public ActionController actionController;
@@ -60,6 +60,7 @@ public class MiniGame1Manager : MonoBehaviour
             Lose();
         }
     }
+    
 
     public void Lose()
     {

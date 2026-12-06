@@ -108,5 +108,8 @@ MonoBehaviour:
   ComponentName: Resource Spawner
   sprite: {fileID: -5822136517719472275, guid: 928e240f58a7e004195201206e45923f, type: 3}
   UID: -1
+  handDirection: {x: 0, y: 1}
   canBeMoved: 0
+  priorityOrder: -1
   Resource: {fileID: 7349668994339446244, guid: 597db93bc5181f64689b833b1808a6c8, type: 3}
+  spawnDelay: 0
