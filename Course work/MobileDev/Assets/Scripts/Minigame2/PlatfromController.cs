@@ -8,7 +8,10 @@ public class PlatfromController : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        InputSystem.EnableDevice(Accelerometer.current);
+        if(Accelerometer.current != null) {
+
+            InputSystem.EnableDevice(Accelerometer.current);
+        }
         currentRot = gameObject.transform.eulerAngles;
     }
 

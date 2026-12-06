@@ -19,14 +19,15 @@ public class MiniGame1Manager : MiniGameManager
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        if(Input.deviceOrientation != DeviceOrientation.Portrait)
+        Setup();
+        /*if(Input.deviceOrientation != DeviceOrientation.Portrait)
         {
             StartCoroutine(CheckRotation());
         }
         else
         {
             Setup();
-        }
+        }*/
         
     }
     void Setup()
@@ -57,14 +58,8 @@ public class MiniGame1Manager : MiniGameManager
         hearts[MissedActions].SetActive(false);
         if (MissedActions <= 0)
         {
-            Lose();
+            FinishLevel(false);
         }
-    }
-    
-
-    public void Lose()
-    {
-        SceneManager.LoadScene(sceneBuildIndex:0);
     }
 
 }
