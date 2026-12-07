@@ -4,6 +4,8 @@ using UnityEngine;
 public class DebriSpawner : MonoBehaviour
 {
     [SerializeField]
+    MiniGame2Manager manager;
+    [SerializeField]
     float spawnRange;
     [SerializeField]
     GameObject[] debri;
@@ -30,6 +32,6 @@ public class DebriSpawner : MonoBehaviour
     void spawn()
     {
         Vector2 spawnPosition = new Vector2 (transform.position.x + Random.Range(-spawnRange, spawnRange),transform.position.y) ;
-        Instantiate(debri[Random.Range(0, debri.Length - 1)], spawnPosition, Quaternion.identity);   
+        Instantiate(debri[Random.Range(0, debri.Length - 1)], spawnPosition, Quaternion.identity).GetComponent<DebriContoller>().manager = manager;   
     }
 }

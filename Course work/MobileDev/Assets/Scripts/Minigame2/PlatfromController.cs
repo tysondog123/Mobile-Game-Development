@@ -5,6 +5,8 @@ public class PlatfromController : MonoBehaviour
     [SerializeField]
     float deadZone;
     Vector3 currentRot;
+    [SerializeField]
+    float RotaionSpeed;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -24,7 +26,7 @@ public class PlatfromController : MonoBehaviour
         if (Mathf.Abs(input) > deadZone)
         { 
             float tilt = Mathf.Clamp(input, -0.45f, 0.45f);
-            TiltBeam(input);
+            TiltBeam(input*RotaionSpeed);
         }
     }
     public void TiltBeam(float RotateNum)
