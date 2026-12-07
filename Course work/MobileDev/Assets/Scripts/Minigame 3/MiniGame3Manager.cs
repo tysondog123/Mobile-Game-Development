@@ -18,6 +18,7 @@ public class MiniGame3Manager : MiniGameManager
 
     void Start()
     {
+        SelectedLevel = FindFirstObjectByType<GameSaveManager>().data.MG3LevelUnlock;
         gridManager.level = Level[SelectedLevel];
         Screen.orientation = ScreenOrientation.LandscapeLeft;
         InputController inputController = FindFirstObjectByType<InputController>();
@@ -51,7 +52,9 @@ public class MiniGame3Manager : MiniGameManager
         Score++;
         if (Score >= GoalScore)
         {
+            FindFirstObjectByType<GameSaveManager>().data.MG3LevelUnlock = SelectedLevel + 1;
             FinishLevel(true);
+            Handheld.Vibrate();
             return true;
         }
         return false;

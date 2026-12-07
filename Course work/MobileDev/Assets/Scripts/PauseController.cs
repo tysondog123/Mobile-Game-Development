@@ -61,4 +61,11 @@ public class PauseController : MonoBehaviour
         SceneManager.LoadScene(sceneBuildIndex: 0);
         TogglePause();
     }
+
+
+    public void DeletSave()
+    {
+        FindFirstObjectByType<GameSaveManager>().DeleteSave();
+    }
+
 }

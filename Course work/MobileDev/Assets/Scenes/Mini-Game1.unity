@@ -406,7 +406,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &613866008
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -617,10 +617,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 2063665293}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.147, y: 0.9234166}
-  m_AnchorMax: {x: 0.23300001, y: 0.97400004}
-  m_AnchoredPosition: {x: 282.05, y: -1990}
-  m_SizeDelta: {x: 121.42879, y: 122.41171}
+  m_AnchorMin: {x: 0.39971495, y: 0.01777916}
+  m_AnchorMax: {x: 0.59542876, y: 0.11045413}
+  m_AnchoredPosition: {x: -0.9500122, y: 3.5}
+  m_SizeDelta: {x: 21.428787, y: 27.411743}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &759435938
 MonoBehaviour:
@@ -1001,10 +1001,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 2063665293}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.252, y: 0.9234166}
-  m_AnchorMax: {x: 0.33659258, y: 0.97400004}
-  m_AnchoredPosition: {x: 445, y: -1990.9001}
-  m_SizeDelta: {x: 120.83171, y: 121.41171}
+  m_AnchorMin: {x: 0.6963419, y: 0.01777916}
+  m_AnchorMax: {x: 0.88728625, y: 0.11045413}
+  m_AnchoredPosition: {x: -13, y: 0.5998535}
+  m_SizeDelta: {x: 22.831726, y: 26.411743}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1134429208
 MonoBehaviour:
@@ -1801,10 +1801,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 2063665293}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.041, y: 0.9234166}
-  m_AnchorMax: {x: 0.124000005, y: 0.97400004}
-  m_AnchoredPosition: {x: 135, y: -1990}
-  m_SizeDelta: {x: 124.08215, y: 122.41171}
+  m_AnchorMin: {x: 0.147, y: 0.01777916}
+  m_AnchorMax: {x: 0.33659258, y: 0.11045413}
+  m_AnchoredPosition: {x: -11.5, y: 2.5}
+  m_SizeDelta: {x: 27.082153, y: 27.411743}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2100582589
 MonoBehaviour:

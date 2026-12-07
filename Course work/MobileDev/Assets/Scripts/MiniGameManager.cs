@@ -10,6 +10,7 @@ public class MiniGameManager : MonoBehaviour
     GameObject LoseUI;
     public void FinishLevel(bool win)
     {
+        Handheld.Vibrate();
         if (win)
         {
             Instantiate(winUI);

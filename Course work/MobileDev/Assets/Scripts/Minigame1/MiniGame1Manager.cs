@@ -56,6 +56,7 @@ public class MiniGame1Manager : MiniGameManager
     {
         MissedActions--;
         hearts[MissedActions].SetActive(false);
+        Handheld.Vibrate();
         if (MissedActions <= 0)
         {
             FinishLevel(false);
