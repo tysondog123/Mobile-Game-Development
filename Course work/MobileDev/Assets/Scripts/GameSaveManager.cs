@@ -7,7 +7,6 @@ public class GameSaveManager : MonoBehaviour
     [SerializeField]
     public SaveData data;
     // the file path where to save data
-    public const string DefaultSlot ="save";
     // the real directiory of persistantDataPath
     static string dir;
     // initilasez the dir value if it is null
@@ -16,14 +15,23 @@ public class GameSaveManager : MonoBehaviour
     public static string Dir { get { InIt();return dir; } }
     public static string PathFor(string file) => Path.Combine(Dir, file);
     public static string MainPath(string slot = DefaultSlot) => PathFor(slot + ".Json");
-    public static bool Exists(string slot = DefaultSlot) => File.Exists(MainPath(slot));
+    public static string TempPath(string slot =TempSlot) => PathFor(slot + ".Tmp");
+    public static string BackupPath(string slot) => PathFor(slot + ".Tmp");
+    public static bool Exists(string slot =DefaultSlot) => File.Exists(MainPath(slot));
 
 
 
+    public const string DefaultSlot = "save";
+    public const string TempSlot = "save";
+    public const string BackUp = "save";
 
     private void Awake()
     {
-        if(Self != null)
+        if (!Exists(DefaultSlot))
+        {
+            File.Create(MainPath());
+        }
+        if (Self != null)
         {
             Destroy(gameObject);
         }
@@ -45,9 +53,10 @@ public class GameSaveManager : MonoBehaviour
     
     public void SaveData()
     {
+
         data.saveCounter++; 
         Debug.Log(MainPath());
-        if (!Exists())
+        if (!Exists(DefaultSlot))
         {
             File.Create(MainPath());
         }
