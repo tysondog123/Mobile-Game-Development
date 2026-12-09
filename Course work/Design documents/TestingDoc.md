@@ -1,0 +1,12 @@
+# Mobile game testing document
+| Device | Test case | Expected | Actual | Fault | Action |
+|--|--|--|--|--|--|
+| Galuxy flip 5 | fail level if another resourece is created | if a resource spawns while another one is still active the level shoud end with a loss | resource only destroyed if it spawns ontop of another resource | checking if space infrount of spawner is full instead of existance of last resource | <p style="color:red">Open |
+| Galuxy flip 5 | game should save current level for MG3 between sessions | game closed; game reopeond; current level is kept | sometimes game save is missing | when save file is deleted it causes errors with the save system |<p style="color:red"> Open |
+| Galuxy flip 5 | beam should rotate when the player turns their phone to the side | device is turned; the beam mathches the rotation | beam dose turn with device; but it sets the base line on load | no baseline reset button |<p style="color:red"> Open |
+| Galuxy flip 5 | when delete tool is selected from tool bar the next selected component on the grid should be retunred to the inventory| delete tool selected; component pressed on grid; component destoyed and correct inventory item gains a unit | As expected | none |<p style="color:green"> Pass 18/11|
+| Galuxy flip 5 | when Priority order tool is selected from tool bar the next selected component on the grid should be selected and become the target for the priority ++ and -- buttons | Priority tool selected; component pressed on grid; component selected; when ++ or -- pressed the priority order is changed | priority order can be set to negative numbers and as high as wanted | no value check | <p style="color:green"> added a value check to make sure value is whithin range 18/11</p>|
+| Galuxy flip 5 | when rotate tool is selected from tool bar the next selected component on the grid should be rotated to face a diffrent dirrection | rotate tool selected; component pressed on grid; component rotated | As expected | none | <p style="color:green"> Pass 23/11</p>|
+| 4:3 resolution tablet| UI readable and useable on a larger aspect ratio | Ui still readable and useable | As Expected | none | <p style="color:green"> Pass 03/12</p> |
+| Galuxy flip 5 | MG1 should be able to check the last input to see if it matches the requested input | action requested; correct action completed ; ++ score; incorrect input; -- lives | As Expected | none |<p style="color:green"> Pass 06/12 |
+

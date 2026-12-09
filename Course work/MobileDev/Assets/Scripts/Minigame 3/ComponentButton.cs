@@ -12,7 +12,7 @@ public class ComponentButton : MonoBehaviour
     {
         if (componentPrefab != null)
         {
-            image = transform.GetChild(0).GetComponent<Image>();
+            image = transform.GetComponent<Image>();
             component = componentPrefab.GetComponent<Component>();
             image.sprite = component.GetSprite();
         }

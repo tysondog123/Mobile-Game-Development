@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.InputSystem.EnhancedTouch;
 
 public class ActionController : MonoBehaviour
 {
@@ -17,6 +18,8 @@ public class ActionController : MonoBehaviour
     Action currrentAction;
     float waitTime =.5f;
     bool awaitingInput= false;
+    [SerializeField]
+    Animator animator;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -31,8 +34,9 @@ public class ActionController : MonoBehaviour
     }
     void PickAction()
     {
-        int pickedAction =Random.Range(0, 3);
+        int pickedAction =Random.Range(0, 5);
         awaitingInput = true;
+        animator.SetInteger("Action", pickedAction);
         switch (pickedAction)
         {
             case 0:
@@ -67,6 +71,8 @@ public class ActionController : MonoBehaviour
     }
     public void Input(int index)
     {
+
+        Debug.Log("input called");
         if (awaitingInput)
         {
             if (index == (int)currrentAction)

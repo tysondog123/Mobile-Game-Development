@@ -14,7 +14,7 @@ public class MG1UI : MonoBehaviour
     Image image;
     [SerializeField]
     TextMeshProUGUI ScoreText;
-    int TempScore;
+    int TempScore =0;
     private void Start()
     {
         manager = FindFirstObjectByType<MiniGame1Manager>();
@@ -23,7 +23,6 @@ public class MG1UI : MonoBehaviour
     {
 
         ActionText.text = Action;
-        TempScore++;
         ScoreText.text = $"Score: {TempScore}";
     }
 
@@ -32,11 +31,13 @@ public class MG1UI : MonoBehaviour
         if (match)
         {
             background.color = Color.green;
+            TempScore++;
             StartCoroutine(Greentime());
         }
         else
         {
             background.color = Color.red;
+            manager.MissedAction();
             StartCoroutine(Greentime());
         }
     }

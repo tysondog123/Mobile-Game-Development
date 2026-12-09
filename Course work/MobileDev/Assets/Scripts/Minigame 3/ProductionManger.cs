@@ -1,21 +1,30 @@
 using System.Collections;
-using UnityEngine;
 using System.Collections.Generic;
-using System.Threading;
+using System.Linq;
+using UnityEngine;
 
 public class productionManger : MonoBehaviour
 {
     int current=0;
     MiniGame3Manager manager;
+    [SerializeField]
     List<GameObject> Components = new List<GameObject>();
+    public bool productionActive = false;
+    [SerializeField]
+    float ProductionSpeed;
+    float productionMulti=1;
+    public bool continueProduction =true;
     private void Start()
     {
         manager = FindFirstObjectByType<MiniGame3Manager>();
     }
     public void startProduction()
     {
+        productionActive = true;
         Components = manager.gridManager.GetList();
-        if(Components.Count > 0)
+        List<GameObject> sortedComponents = Components.OrderBy(GameObject => GameObject.GetComponent<Component>().priorityOrder).ToList();
+        Components = sortedComponents;
+        if (Components.Count > 0)
         {
             StartCoroutine(Productuion());
         }
@@ -23,14 +32,50 @@ public class productionManger : MonoBehaviour
     }
     IEnumerator Productuion()
     {
-        Components[current].GetComponent<Component>().Activate();
-        yield return new WaitForSeconds(.5f);
-        current++;
-        if (current+1 > Components.Count)
+        if (continueProduction)
         {
-            current = 0;
-        }
+            Component currentCom;
+            float speed = ProductionSpeed / productionMulti;
+            if (Components[current].GetComponent<Component>() != null)
+            {
+                currentCom = Components[current].GetComponent<Component>();
+                if (currentCom.canBeMoved)
+                {
+                    StartCoroutine(currentCom.Flash((speed / 3) * 2));
+                    yield return new WaitForSeconds(speed);
+                }
+                else
+                {
+                    currentCom.Activate();
+                }
+            }
+            current++;
+            if (current + 1 > Components.Count)
+            {
+                yield return new WaitForSeconds(speed);
+                current = 0;
+            }
 
-        StartCoroutine(Productuion());
+            StartCoroutine(Productuion());
+        }
+    }
+    public void IncreaseProductionSpeed()
+    {
+        switch (productionMulti) 
+        {
+            default:
+                productionMulti = 1;
+                break;
+            case 1:
+                productionMulti = 2;
+                break;
+            case 2:
+                productionMulti = 4;
+                break;
+            case 4:
+                productionMulti = 1;
+                break;
+        
+        }
     }
 }
