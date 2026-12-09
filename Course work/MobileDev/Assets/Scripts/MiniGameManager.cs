@@ -8,15 +8,25 @@ public class MiniGameManager : MonoBehaviour
     GameObject winUI;
     [SerializeField]
     GameObject LoseUI;
+    [SerializeField]
+    AudioSource winAudio;
+    [SerializeField]
+    AudioSource loseAudio;
+    [SerializeField]
+    AudioSource Music;
     public void FinishLevel(bool win)
     {
         Handheld.Vibrate();
         if (win)
         {
+            Music.Stop();
+            winAudio.Play();
             Instantiate(winUI);
         }
         else
         {
+            Music.Stop();
+            loseAudio.Play();
             Instantiate(LoseUI);
         }
         StartCoroutine(ReturnToMainMenu());

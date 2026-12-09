@@ -20,6 +20,10 @@ public class ActionController : MonoBehaviour
     bool awaitingInput= false;
     [SerializeField]
     Animator animator;
+    [SerializeField]
+    AudioSource successAudio;
+    [SerializeField]
+    AudioSource loseLifeAudio;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -77,12 +81,14 @@ public class ActionController : MonoBehaviour
         {
             if (index == (int)currrentAction)
             {
+                successAudio.Play();
                 awaitingInput = false;
                 StartCoroutine(DownTime());
                 manager.UIController.IsCorrect(true);
             }
             else
             {
+                loseLifeAudio.Play();
                 manager.UIController.IsCorrect(false);
             }
         }
